@@ -155,13 +155,13 @@ class YtLoungeApi(pyytlounge.YtLoungeApi):
             # print(data)
             # Unmute when the video starts playing
             if self.mute_ads and data["state"] == "1":
-                create_task(self.mute(False, override=True))
+                create_task(self.mute(False, override=False))
         elif event_type == "nowPlaying":
             data = args[0]
             # Unmute when the video starts playing
             if self.mute_ads and data.get("state", "0") == "1":
                 self.logger.info("Ad has ended, unmuting")
-                create_task(self.mute(False, override=True))
+                create_task(self.mute(False, override=False))
         elif event_type == "onAdStateChange":
             data = args[0]
             if (data["adState"] in {"0", "1082"}) and data[
